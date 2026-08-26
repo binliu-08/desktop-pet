@@ -1,0 +1,131 @@
+:root {
+  --ink: #1c1917;
+  --muted: #78716c;
+  --paper: #faf7f2;
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --line: #e7e0d5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #d9f3ef 0%, transparent 55%),
+    radial-gradient(900px 500px at 110% 10%, #fde68a 0%, transparent 45%),
+    linear-gradient(180deg, #fffdf8, var(--paper));
+}
+
+.shell {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 36px 28px 28px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.sub {
+  margin: 10px 0 28px;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.drop {
+  display: block;
+  cursor: pointer;
+  border: 1.5px dashed #c4b9a8;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.drop:hover,
+.drop.dragover {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1px);
+}
+
+.preview-wrap {
+  height: 280px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.plus {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--accent);
+  background: #ecfdf8;
+}
+
+#preview {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.status {
+  min-height: 40px;
+  margin: 16px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.actions {
+  margin-top: 8px;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, opacity 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

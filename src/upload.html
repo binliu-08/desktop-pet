@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>创建桌面宠物</title>
+  <link rel="stylesheet" href="upload.css" />
+</head>
+<body>
+  <main class="shell">
+    <h1>桌面宠物</h1>
+    <p class="sub">上传一张人物或宠物照片，做成会在桌面走动的电子宠</p>
+
+    <label class="drop" id="dropZone" for="fileInput">
+      <input id="fileInput" type="file" accept="image/*" hidden />
+      <div class="preview-wrap">
+        <img id="preview" alt="预览" hidden />
+        <div id="placeholder" class="placeholder">
+          <span class="plus">+</span>
+          <span>点击或拖拽图片到这里</span>
+        </div>
+      </div>
+    </label>
+
+    <p id="status" class="status">联网时可自动去背景；离线则使用圆形头像</p>
+
+    <div class="actions">
+      <button id="processBtn" type="button" disabled>生成宠物</button>
+    </div>
+  </main>
+  <script type="module" src="upload.js"></script>
+</body>
+</html>
